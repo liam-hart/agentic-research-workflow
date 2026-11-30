@@ -18,7 +18,7 @@ When no source output exists for a reported number, the number is `UNMATCHED`. N
 - **Vertical:** each reported value against the output that produced it.
 - **Horizontal:** each result against every other surface that reports it, such as the abstract against the results against the table against the slide. Build a claim list first, giving each result an ID and the locations where it appears.
 
-Cover sample sizes and exclusion counts, descriptive statistics, test statistics and degrees of freedom, estimates and standard errors or confidence intervals, p-values, effect sizes, and percentages.
+Cover sample sizes and exclusion counts, descriptive statistics, test statistics and degrees of freedom, estimates and standard errors or confidence intervals, p-values, effect sizes, and percentages. For large multi-surface sweeps, read-only parallel fan-outs are reasonable; for submission-stage passes, prefer cross-family adversarial review (run `results-parity` on a different model family than the one that drafted the manuscript).
 
 ## Matching rule
 

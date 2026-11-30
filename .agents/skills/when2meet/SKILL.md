@@ -34,6 +34,7 @@ Extract, parse, and analyze participant availability from When2meet polls into s
 
 4. **Connect to Meeting Prep & Scheduling:**
    - Cross-reference optimal meeting windows with your lab meeting protocol note or use during `meeting-prep` workflows.
+   - Once a window is agreed and the researcher has created the online meeting, use the `meeting-link` skill to draft the confirmation email with the join link inline.
 
 ## Boundaries
 

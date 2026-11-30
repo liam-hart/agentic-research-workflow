@@ -26,3 +26,17 @@ Categorical data marks use the Okabe–Ito set (`cat`) verbatim; any mark in `ca
 A contrast linter (for example `operations/scripts/contrast_lint.py`, § 6) parses the live `theme-colors.typ` and fails a token below its tier floor, a categorical mark below 3:1 on the light canvas that `cat-needs-outline-on-light` does not declare, a declaration naming no `cat` mark, or a mark below 3:1 on the dark canvas. It audits the palette file only. It cannot see whether a deck actually draws the 0.75pt outline on a declared mark, or how legible a colour is on a surface other than its canvas (for example, text on a `container` fill).
 
 Regenerate tokens with your palette generator script; never hand-edit a hex.
+
+## Live speech captions and presentation accessibility
+
+Live real-time speech-to-text captions help audience members in large lecture halls, noisy seminar rooms, or remote and hybrid video feeds. Compiled Touying PDFs do not process audio, so captioning is handled at the presentation runtime layer, depending on the delivery format:
+
+1. **PDF / Pympress mode (macOS Live Captions):**
+   - **System setup:** Enable macOS Live Captions via **System Settings → Accessibility → Live Captions**.
+   - **Display placement:** Position the floating caption window across the bottom third of the presentation display (or laptop display if mirroring) before triggering full-screen presenter mode in Pympress (`pympress "<stem> — Pympress.pdf"`).
+   - **Styling:** Set appearance to high contrast (white text on a dark background) and the font size to large for projector legibility.
+   - **Runtime:** On-device transcription; runs offline with near-zero latency and no external network traffic.
+
+2. **Keynote mode (native Live Subtitles):**
+   - **Workflow:** Decks exported with `export_deck.py --keynote` (see `video-and-animation.md` Tier 2) open in Apple Keynote.
+   - **Subtitle activation:** In Keynote Presenter Display, toggle **Live Captions / Subtitles** from the presenter toolbar (or Keynote Settings → Slideshow → Show Subtitles). Keynote pins speech-recognized captions across the bottom of the active slide.

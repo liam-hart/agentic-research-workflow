@@ -151,6 +151,8 @@ of the headline, a summary, a motivational sentence), it belongs in the slide's 
 
 The helper is `context-line(body)`.
 
+A context line is always left-aligned, including any wrapped second line; never centre it. The kit helper sets this, so do not wrap `context-line` in `align(center)` or a centred container.
+
 ## 3c. Deck and talk titles
 
 The researcher's approved preferences. The deck title is also the title submitted to seminar organizers, so the same rules apply to both. A lab-internal talk (§ 1) may instead use a casual title in the presenter's own words.
@@ -217,6 +219,11 @@ pympress "resources/presentations/exports/<stem> — Pympress.pdf"   # present w
 python3 operations/scripts/export_deck.py "path/to/deck.typ" --png   # + 300-ppi PNGs only
 python3 operations/scripts/export_deck.py "path/to/deck.typ" --keynote   # + <stem>.key with looping clips and notes (§ 4b)
 ```
+
+**Live speech captions and presentation accessibility.** For live talk accessibility, presentations support on-device real-time captions:
+- **PDF / Pympress mode:** Enable macOS Live Captions (**System Settings → Accessibility → Live Captions**) pinned as a floating high-contrast overlay across the bottom third of the display before entering full screen.
+- **Keynote mode (`--keynote`):** Enable native Keynote Live Subtitles in Presenter Mode.
+Operational setup and display positioning are in [references/typst-touying-reference.md](references/typst-touying-reference.md) § Live speech captions and presentation accessibility.
 
 Before delivery of an external talk, also confirm the § 2b spine: acknowledgements are slide 2, the hypothesis map lands within the first ~20%, every section opens with a recall, and no method slide shows the short title in its footer where a hypothesis tag belongs.
 

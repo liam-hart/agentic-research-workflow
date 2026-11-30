@@ -22,6 +22,15 @@ Inspect the final export at the size readers will encounter. Keep automated, vis
 - Paired, nested, or repeated observations are not presented as independent by implication.
 - Every panel supports the stated figure claim, and the claim remains bounded by the weakest necessary evidence.
 
+## Naive-reader check (non-blocking)
+
+Run on an early draft and again on the near-final figure, with a colleague who does not know the data, ideally from a different background, because authors are too familiar with their own data (Jambor 2025; Fujii 2026). It surfaces what tool checks and the author cannot see. Never present it as a pass or as author acceptance. Record who ran it, or `not run`.
+
+This is a practitioner heuristic, not a validated diagnostic. The Borkin 2013 study often cited for a one-second exposure measured memorability of images in a repeat-detection game, not visual hierarchy, so do not cite it as support. Describe-a-graph (show the figure, ask what it says) and select-a-graph (ask which design makes a message most obvious) are the research protocols behind the same idea (Fygenson 2025). Also test with the real target audience, because spatial ability, graph literacy, and prior beliefs change what readers take away.
+
+- **One-second test.** Show the figure for about a second, then ask what they looked at first and what they took the message to be. The most salient element should be the one carrying the claim. Bright colours, cluttered legends, and oversized labels that draw the eye are findings.
+- **Reverse feedback.** Ask them to explain what they see, and do not explain anything. Watch which labels, abbreviations, colours, or layout choices cause hesitation. Ask about specific elements (text, layout, colour reading), not "is it clear?"
+
 ## Export and provenance
 
 - The canonical editable source, plotting code, environment/dependencies, output dimensions, and panel source-data map are identifiable.
@@ -56,7 +65,8 @@ Steps 3 and 4 produce evidence for the manual checklist above.
    - labels legible and uncut (a chip cut at a photo edge means it sits off the photo);
    - no collisions;
    - caption intact;
-   - no float or overflow warning.
+   - no float or overflow warning;
+   - if your harness can read PDFs, PNGs, and video files natively, inspect the rendered PDFs, PNGs, colour-vision contact sheets, and source video captures (to pick an unoccluded frame before extracting it) alongside `pdftoppm`.
 6. **Blocking (tool): stand-ins.** Every stand-in frame is passed with `stand-in: true`, and `pov-panel` then refuses to compile it without `--input draft=1`. Before release, compile once without the flag. It must succeed.
 
 `check_figure.py` never certifies accessibility or visual acceptance. Report its output verbatim, alongside what was inspected by eye.

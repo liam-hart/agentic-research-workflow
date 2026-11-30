@@ -16,7 +16,7 @@ Use this skill at the start of a session to synthesize recent context into a con
 3. **Latest handoff:** Run `ls -lt operations/handoffs/`, then read the newest timestamped handoff for active session momentum.
 4. **Today's daily note:** `inbox/daily-notes/YYYY-MM-DD.md` (use today's date)
 5. **Yesterday's daily note:** `inbox/daily-notes/YYYY-MM-DD.md` (use yesterday's date)
-6. If study work is likely: read the relevant `Study Home.md` and its action-items note. (Archived frameworks are background only; active design decisions live in the study docs.)
+6. If study or paper work is likely: under `projects/Studies/<Study>/` or `projects/Papers/<Paper>/` (falling back to a pre-migration `projects/<legacy-folder>/` when not yet moved), read the relevant `<ShortName> Home.md` (legacy `Study Home.md` pre-migration) and `<ShortName> Tasks.md` (a legacy `Tasks & Sprints.md` for pre-migration folders). (Archived frameworks are background only; active design decisions live in the study and paper authority notes.)
 
 Do NOT read all project files or audit the full vault. The scanner + roadmap + handoff + daily notes give full coverage.
 

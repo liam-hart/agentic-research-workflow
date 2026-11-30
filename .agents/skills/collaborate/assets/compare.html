@@ -7,10 +7,10 @@
 <link rel="icon" href="data:,">
 <style>
 /*__COMMON_CSS__*/
-.decision { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin: 1rem 0; }
-.decision h2 { font-size: 1.2rem; margin: 0 0 .4rem; }
-.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .75rem; margin: .75rem 0; }
-.option { border: 1px solid var(--border); border-radius: 8px; padding: .75rem; }
+.decision { min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin: 1rem 0; }
+.decision h2 { font-size: 1.2rem; margin: 0 0 .4rem; overflow-wrap: anywhere; }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: .75rem; margin: .75rem 0; align-items: start; }
+.option { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border); border-radius: 8px; padding: .75rem; }
 .option.recommended { border-color: var(--accent); }
 .option:has(input:checked) { background: var(--accent-soft); }
 .option-head { display: flex; gap: .5rem; align-items: center; cursor: pointer; }

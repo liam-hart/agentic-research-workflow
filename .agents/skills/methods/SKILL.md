@@ -25,7 +25,7 @@ For eye-tracking or pupillometry, read [references/eye-tracking-and-pupillometry
 - `statistics` owns estimands, outcome and model families, inferential diagnostics, multiplicity, and sensitivity interpretation.
 - `coding` implements approved acquisition and preprocessing contracts using current repository APIs.
 - `academic-writing` drafts Methods prose from approved authorities.
-- Evidence retrieval and full source ingestion belong to `zotero-manager` and LLM Wiki `$ingest`, respectively.
+- Evidence retrieval and full source ingestion belong to `zotero-manager` and your literature wiki's ingest workflow, respectively.
 
 Do not freeze device APIs, sampling rates, calibration schedules, blink limits, interpolation gaps, baselines, analysis windows, AOIs, exclusions, or model formulas in reusable guidance. If the live authority is silent, identify the decision and evidence needed rather than choosing a universal default.
 

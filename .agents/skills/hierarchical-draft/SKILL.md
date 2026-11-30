@@ -48,6 +48,8 @@ Never set an `approved` field from your own judgment. It records a decision the 
 
 Write into the working draft under `## Stage 1 — Architecture`. No prose paragraphs at this stage; no citations beyond naming what evidence a paragraph will need.
 
+Before the thesis, apply `.agents/rules/ambition.md` in a few lines: what an expert author would establish here, the rawest evidence they would draft from, and what outside the draft would show the argument holds.
+
 **1. Thesis.** One sentence: the single claim the document exists to establish. If it needs two sentences, the document has two theses and one of them is a different paper.
 
 **2. Novelty.** Four moves in four lines — significance → status quo → gap → how this work fills it (`academic-writing/references/cmu-establish-novelty-four-moves.md`). Frame the gap positively; never "X failed to."
@@ -95,11 +97,11 @@ One row per claim. This is what makes Gate 2 checkable rather than a judgment ca
 
 | ¶ | Claim (your paraphrase) | Type | Anchor | Local file | Verified |
 |---|---|---|---|---|---|
-| 3 | Schema pull warps recall only when the verbatim trace is weak | empirical | `author2022topic` | `wiki/sources/author2022topic.md` | file |
+| 3 | Schema pull warps recall only when the verbatim trace is weak | empirical | `author2022topic` | `.raw/zotero/author2022topic.md` | file |
 
 - **Type:** `empirical` · `theoretical` · `methodological` · `interpretive` · `assumption`.
-- **Local file:** confirm by glob against `LLM Wiki/wiki/sources/{citekey}.md`, then `LLM Wiki/.raw/zotero/{citekey}.md`. Record which one you found.
-- **Verified:** `file` (you read the local note) · `missing` (no local file) · `n-a` (interpretive/assumption — no citation owed).
+- **Local file:** confirm the full-text mirror `.raw/zotero/{citekey}.md` exists in your evidence store and read it through your trimmed-search tool, never directly. Older per-source summary notes do not count as a local file.
+- **Verified:** `file` (you read the trimmed mirror) · `missing` (no local file) · `n-a` (interpretive/assumption — no citation owed).
 
 ### Grounding rules
 
@@ -108,7 +110,7 @@ One row per claim. This is what makes Gate 2 checkable rather than a judgment ca
 - **Zero raw text**. The Claim column holds your sentence. Never paste source prose, tables, or annotation text into any tracked file.
 - Do not cite a review as evidence for a primary result you have not verified.
 - `interpretive` and `assumption` rows need no citekey, but must be labelled as such — an unlabelled assumption reads as a finding by Stage 3.
-- A `missing` row has exactly three legal outcomes: ingest the source (`ingest paper`), weaken the claim to what local evidence actually supports, or mark it `unsupported — researcher's decision`.
+- A `missing` row has exactly three legal outcomes: add the source to your evidence store, weaken the claim to what local evidence actually supports, or mark it `unsupported — researcher's decision`.
 
 > [!danger] Gate 2 — every empirical claim bound, or explicitly dispositioned
 > Stage 3 cannot open while any `missing` row is undispositioned. Present as one batch: how many rows are `file`-verified, the `missing` list with a proposed outcome for each, and every `unsupported` row.

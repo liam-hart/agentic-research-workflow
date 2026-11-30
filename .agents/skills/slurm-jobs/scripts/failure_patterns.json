@@ -1,0 +1,247 @@
+{
+  "_doc": "Checked in order; the first pattern whose 'when' has a matching condition wins. A condition matches when every key holds: state/exit/alloc are regexes on sacct State, ExitCode, and Partition+AllocTRES+NodeList; log is a regex on any of the last 40 log lines; min_elapsed/max_elapsed are seconds. {node} and {jobid} are filled in. category is one of: real failure, false positive, already finished, cancelled by user, still running. Add a row whenever a new failure is diagnosed; keep patterns generic.",
+  "patterns": [
+    {
+      "id": "cancelled",
+      "category": "cancelled by user",
+      "when": [
+        {
+          "state": "^CANCELLED"
+        }
+      ],
+      "cause": "the job was cancelled, and Slurm mails on cancellation too",
+      "fix": "nothing to fix; confirm the cancellation was intended before resubmitting",
+      "resubmit": "no"
+    },
+    {
+      "id": "still-running",
+      "category": "still running",
+      "when": [
+        {
+          "state": "^(PENDING|RUNNING|REQUEUED|CONFIGURING|COMPLETING|SUSPENDED|RESIZING)"
+        }
+      ],
+      "cause": "the job has not finished, so this email is old news or the job was requeued",
+      "fix": "do nothing and wait for the END or FAIL email; do not poll the scheduler",
+      "resubmit": "no"
+    },
+    {
+      "id": "preempted-finished",
+      "category": "already finished",
+      "when": [
+        {
+          "state": "^PREEMPTED",
+          "exit": "^0:0$"
+        }
+      ],
+      "cause": "the job finished before its preemption was recorded (a preemptible QOS can record PREEMPTED after completion)",
+      "fix": "treat the results as complete and check the output folder",
+      "resubmit": "no"
+    },
+    {
+      "id": "completed",
+      "category": "already finished",
+      "when": [
+        {
+          "state": "^COMPLETED"
+        }
+      ],
+      "cause": "the job completed normally",
+      "fix": "collect the results",
+      "resubmit": "no"
+    },
+    {
+      "id": "probe-float16-false-positive",
+      "category": "false positive",
+      "when": [
+        {
+          "log": "matrix product gave a wrong sum"
+        }
+      ],
+      "cause": "the GPU health probe summed a float16 tensor that overflows float16, so a healthy GPU failed",
+      "fix": "fix the probe to sum in float32 and do not blacklist {node} on this alone",
+      "resubmit": "after-fix"
+    },
+    {
+      "id": "tool-not-on-path",
+      "category": "real failure",
+      "when": [
+        {
+          "log": "command not found"
+        },
+        {
+          "exit": "^127:"
+        }
+      ],
+      "cause": "a tool was not on PATH because batch shells do not inherit the login PATH",
+      "fix": "export PATH inside the script for every tool it calls, then rerun your preflight gate",
+      "resubmit": "after-fix"
+    },
+    {
+      "id": "weights-incomplete",
+      "category": "real failure",
+      "when": [
+        {
+          "log": "does not appear to have (a )?files? named"
+        }
+      ],
+      "cause": "the job was submitted before the weight prefetch finished, and an offline job needs every shard",
+      "fix": "verify every shard's size and checksum against the snapshot before resubmitting",
+      "resubmit": "after-fix"
+    },
+    {
+      "id": "old-gpu-unsupported",
+      "category": "real failure",
+      "when": [
+        {
+          "log": "cudaErrorNoKernelImageForDevice|no kernel image is available|sm_\\d+ is not compatible"
+        },
+        {
+          "alloc": "(?i)v100",
+          "state": "^(FAILED|OUT_OF_MEMORY)"
+        }
+      ],
+      "cause": "it ran on an older GPU that the pinned CUDA build has no kernel for, or whose memory is too small for the model",
+      "fix": "resubmit with one supported partition and a typed --gres, and check weights plus about 20% overhead against card memory",
+      "resubmit": "after-fix"
+    },
+    {
+      "id": "results-reused",
+      "category": "real failure",
+      "when": [
+        {
+          "log": "environment\\.json|resume guard"
+        }
+      ],
+      "cause": "the results folder was reused from an earlier attempt, so a resume guard refused it",
+      "fix": "give the resubmission a fresh RESULTS folder",
+      "resubmit": "after-fix"
+    },
+    {
+      "id": "ecc-node-fault",
+      "category": "real failure",
+      "when": [
+        {
+          "log": "(?i)uncorrectable ECC|ECC_UNCORRECTABLE"
+        }
+      ],
+      "cause": "node {node} has a GPU memory (ECC) fault",
+      "fix": "add {node} to your bad-node list and --exclude=, then resubmit once",
+      "resubmit": "after-fix"
+    },
+    {
+      "id": "no-gpu-visible",
+      "category": "real failure",
+      "when": [
+        {
+          "log": "(?i)no CUDA GPUs are available|torch sees no CUDA GPU|torch\\.cuda\\.is_available\\(\\)\\W*(is |returned |== )?False|CUDA driver initialization failed|Found no NVIDIA driver"
+        }
+      ],
+      "cause": "torch saw no GPU on allocated node {node}, which is a node fault",
+      "fix": "add {node} to your bad-node list and --exclude=, then resubmit once",
+      "resubmit": "after-fix"
+    },
+    {
+      "id": "scored-then-exit1",
+      "category": "false positive",
+      "when": [
+        {
+          "exit": "^1:",
+          "log": "(?i)\\d+ answers? differ|scores? (file )?(written|saved)|wrote .*scores?"
+        }
+      ],
+      "cause": "the score file was written before the nonzero exit, so this is not a real failure (a rerun check differed on some answers)",
+      "fix": "read the log and use the written scores; do not resubmit",
+      "resubmit": "no"
+    },
+    {
+      "id": "login-node-download-oom",
+      "category": "real failure",
+      "when": [
+        {
+          "log": "(?i)(curl|hf_hub_download|snapshot_download|huggingface-cli|hf download).*(killed|exit 137)|(killed|exit 137).*(curl|download)"
+        },
+        {
+          "exit": "^137:|:9$",
+          "log": "(?i)download|fetching .*safetensors"
+        }
+      ],
+      "cause": "a model download was killed at the login node's per-user memory cap",
+      "fix": "stream each shard with `curl -L <url> | dd of=<file> oflag=direct bs=8M`",
+      "resubmit": "after-fix"
+    },
+    {
+      "id": "long-run-exit1",
+      "category": "real failure",
+      "when": [
+        {
+          "exit": "^1:",
+          "min_elapsed": 3600
+        }
+      ],
+      "cause": "a long run exited 1, and long runs can exit 1 after writing their results",
+      "fix": "read the log (--log-path auto) and check for a score file before resubmitting",
+      "resubmit": "no"
+    },
+    {
+      "id": "preempted",
+      "category": "real failure",
+      "when": [
+        {
+          "state": "^PREEMPTED"
+        }
+      ],
+      "cause": "the job was preempted before it finished (a preemptible QOS can cancel after about an hour)",
+      "fix": "resubmit with resume if the script supports it; a paid QOS avoids preemption but bills the account, so ask first",
+      "resubmit": "yes"
+    },
+    {
+      "id": "out-of-memory",
+      "category": "real failure",
+      "when": [
+        {
+          "state": "^OUT_OF_MEMORY"
+        }
+      ],
+      "cause": "the job exceeded its host memory request",
+      "fix": "raise --mem or lower the batch size, then smoke-run",
+      "resubmit": "after-fix"
+    },
+    {
+      "id": "timeout",
+      "category": "real failure",
+      "when": [
+        {
+          "state": "^TIMEOUT"
+        }
+      ],
+      "cause": "the job hit its --time limit",
+      "fix": "raise --time within the QOS cap, or make the job resumable",
+      "resubmit": "after-fix"
+    },
+    {
+      "id": "node-fail",
+      "category": "real failure",
+      "when": [
+        {
+          "state": "^(NODE_FAIL|BOOT_FAIL)"
+        }
+      ],
+      "cause": "Slurm recorded a fault on node {node}",
+      "fix": "exclude {node} and resubmit once",
+      "resubmit": "yes"
+    },
+    {
+      "id": "failed-unknown",
+      "category": "real failure",
+      "when": [
+        {
+          "state": "^(FAILED|DEADLINE)"
+        }
+      ],
+      "cause": "the job failed and no known pattern matched",
+      "fix": "read the last 40 log lines (--log-path auto) before resubmitting",
+      "resubmit": "no"
+    }
+  ]
+}

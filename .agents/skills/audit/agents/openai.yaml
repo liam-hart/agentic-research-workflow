@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit"
+  short_description: "Check a repo against its own rules, read-only"
+  default_prompt: "Audit this repository read-only against its own stated rules and report prioritized findings."

@@ -17,7 +17,7 @@ Before presenting candidates, consult the current roadmap, development-plan or a
    - Immediate blockers: next 1–3 business days.
    - Sprint deliverables: upcoming Friday sprint check (e.g. `YYYY-MM-DD`).
    - Project milestones: only dates explicitly present in a current authority.
-   - Calendar proximity, urgency inference, or a related meeting does not authorize a priority or due date. When the task's authority supplies neither, label both unspecified and ask the researcher rather than recommending values.
+   - Recommend priority and due date from anchors, strongest first: a date or urgency the researcher wrote on the source line or stated in the session; a dated commitment in the source (meeting promise, email deadline, submission date); a gate or deadline in the project authority or roadmap that the task blocks or feeds. Priority follows what the task blocks. Calendar proximity or urgency words alone are not anchors. When no anchor supplies a value, label it unspecified and ask the researcher rather than recommending one.
 3. **Task Sizing Taxonomy (your tag dictionary):**
    - `#size/quick`: < 15 min, single small edit, no research needed.
    - `#size/short`: 15 min to 1 hour, one sitting.
@@ -31,7 +31,8 @@ Before presenting candidates, consult the current roadmap, development-plan or a
 ### Phase 1: Pre-Triage Structural Sweep
 
 1. **Find Candidates:** Capture `git status --short`, then run `python3 operations/scripts/aggregate-needs-triage.py --no-write` to collect all `#needs-triage` task lines across `inbox/`, `projects/`, and `areas/`. Capture Git status again and require byte-identical tracked state before presenting the census; if discovery changed tracked state, stop and report the leak.
-2. **Cross-Reference & Cluster:** Compare candidates against each other and against existing open tasks in primary destination authority notes (for example each project's `Tasks.md`, a build checklist, a manuscript status note, a lab-operations note, and a personal-notes note).
+2. **Cross-Reference & Cluster:** Compare candidates against each other and against existing open tasks in primary destination authority notes (for example each study's or paper's `<ShortName> Tasks.md`, a manuscript status note, a lab-operations note, a personal-notes note, and a standalone board; with a pre-migration fallback to a project's legacy `Tasks.md`). A retired build checklist never receives routed tasks.
+   - **Study vs. paper vs. repository routing:** Work that closes with a commit to a build or analysis repository belongs on that repository's issue board, never as a vault checkbox. Non-commit work naming a committed paper routes to that paper's tasks note (or its manuscript status note before submission). Study-scope work routes to the study's task authority.
    - 🔍 **Duplicate / Redundancy Detection:** Identify candidates that duplicate an existing open task in the destination note or duplicate another candidate.
    - 🗂️ **Fold / Consolidation Clusters:** Identify related granular micro-tasks that belong under a single cohesive milestone or parent task.
    - ✂️ **Split / Decomposition Candidates:** Identify oversized tasks (multi-outcome deliverables, mixed dependencies across code/methods/IRB, or `#size/multi-day` items) that need breaking down into 2+ discrete atomic tasks.

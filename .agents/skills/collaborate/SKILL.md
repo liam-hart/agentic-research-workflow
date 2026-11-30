@@ -1,6 +1,6 @@
 ---
 name: collaborate
-description: Keep the researcher in the loop on key decisions — architecture, data models, tool or library choice, hard-to-reverse actions, precedent-setting conventions, and matters of taste — with a teaching decision card, clickable choices, or a generated HTML decision page. Use when work reaches such a decision, or when the researcher invokes /collaborate to be walked through a session. Do not use for choices with one clear standard answer, or in unattended runs.
+description: Keep the researcher in the loop on key decisions — architecture, data models, tool or library choice, hard-to-reverse actions, precedent-setting conventions, and matters of taste — with a teaching decision card, clickable choices, or a generated HTML decision page. Use when work reaches such a decision, when the researcher invokes /collaborate to be walked through a session, or when they ask to work through a set of open decisions in order. Do not use for choices with one clear standard answer, or in unattended runs.
 ---
 
 # Collaborate
@@ -15,7 +15,7 @@ The researcher makes the decisions that shape the work and learns the concepts b
 
 ## The decision card
 
-What is being decided, the concept name, 2–4 real options with a one-line trade-off each, and your recommendation with its reason. Depth is offered, not dumped: *why this matters*, *what most teams do*, *what goes wrong if we choose badly*. Every option must be one a competent engineer would defend; never pad the list.
+What is being decided, the concept name, 2–4 real options with a one-line trade-off each, and your recommendation with its reason. Depth is offered, not dumped: *why this matters*, *what most teams do*, *what goes wrong if we choose badly*. For a high-stakes architectural or empirical decision, "what goes wrong" comes from checking four hazard domains for each option: measurement and estimand traps, cross-platform and projection collisions, participant UX friction, and governance triggers (ethics review, survey-platform or consent requirements). The `roadmap` skill's first stage defines them with an example of each. Name the domains where an option has a hazard, and say "none found" for the rest. Every option must be one a competent engineer would defend; never pad the list.
 
 ## Delivering the question
 
@@ -45,10 +45,24 @@ Build a page when a Decision has four or more options, the candidates are visual
 
 - **Default:** the Decision triggers above.
 - **Turned up (`/collaborate`):** for the rest of the session, treat reasonable-but-debatable choices as Decisions too. Before each question, give a short tutor explanation of the concept and check "does this make sense?"
+- **Queue:** the researcher asks to work through a set of open decisions. Follow the next section.
+
+## Working through a queue
+
+The queue can come from anywhere that lists open decisions: a `roadmap` decision map, the open questions in a plan, a group of issues, or choices an agent parked during a build instead of making them.
+
+1. **Build the queue.** Read the source and list its open decisions. Use the dependencies, levels, and stakes the source records. Where it records none, treat a decision as high stakes when it is costly to reverse or other decisions hang on it.
+2. **Order it.** A decision comes after the ones it depends on. Otherwise, big picture before detail, and high stakes first.
+3. **Group it into sections** of related decisions, such as one level, one component, or one phase. Tell the researcher how many decisions there are and what the sections are before starting.
+4. **Open each section** with a sentence or two on what it covers and which earlier decisions it rests on.
+5. **Pace by stakes.** Ask a high-stakes decision on its own, after a short explanation of the concept and what the project's sources say for each option. Ask low-stakes decisions from the same section together, up to four in one call.
+6. **Accept more than a choice.** The researcher can also defer a decision (record what reopens it), mark it as waiting on a fact or a person (record what and whom), or drop it.
+7. **Write each answer back to the source as soon as it is given**, in the source's own format, and record a decision as described under Recording. The source then always shows what is left, so a sitting can stop anywhere and a later session can resume.
+8. **Close each section with a recap:** what was decided, and what that changes further down the queue (decisions now irrelevant, new ones, altered options). Revise the queue to match, then ask whether to continue.
 
 ## Recording
 
-Record each Decision in the project's decision log once the researcher has answered: `docs/DECISIONS.md`, a numbered decision record under that repository's own rules, or the canonical project authority. If there is none, use the session handoff. One line each: the decision, the chosen option, the reason, and the date. Notes stay in chat.
+Record each Decision in the project's decision log once the researcher has answered: a record in the repository's `docs/decisions/` folder (one file per decision, numbered by its pull request), a single-file `docs/DECISIONS.md` where a repository has not migrated, or the canonical project authority. If there is none, use the session handoff. One line each: the decision, the chosen option, the reason, and the date. Notes stay in chat.
 
 ## Boundaries
 

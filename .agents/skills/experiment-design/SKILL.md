@@ -11,6 +11,7 @@ Use this skill to turn a theoretical question into a feasible study architecture
 
 ### 1. Study Design Principles
 
+- Before choosing a design, apply `.agents/rules/ambition.md`: what a top lab would test here that the request does not, which instrument (simulation, power analysis, pilot data) they would use, and what result would show the design works.
 - Choose within-, between-, mixed-, or other assignment structures from carryover, contamination, learning, burden, variability, and feasibility; no design is universally preferred.
 - **Between-subjects** factors (e.g., Age group: Young vs. Older Adults) require randomization across counterbalancing conditions to prevent confounds.
 - **Factorial designs:** explicitly specify all factors (e.g., 2 Age × 2 Condition × 3 Trial-Type) and whether each is within or between subjects.
@@ -26,7 +27,7 @@ Identify construct, internal, external, and statistical-conclusion validity thre
 
 ### 4. Ethics and preregistration
 
-- Determine the applicable ethics, registration, repository, and timing requirements from the live institution, venue, protocol, or project authority. OSF is one possible host, not a universal requirement.
+- Determine the applicable ethics, registration, repository, and timing requirements from the live institution, venue, protocol, or project authority. No single host is a universal requirement. A reasonable default is to preregister on a lightweight registry and deposit materials, code outputs, and de-identified data in an open repository linked from the registration entry; a venue or funder requirement overrides the default.
 - Record adopted hypotheses, outcomes, sampling logic, assignment, exclusions, stopping rules, and deviations in the live protocol or preregistration. `statistics` owns quantitative planning assumptions; do not freeze power or alpha defaults here.
 
 ## Boundaries

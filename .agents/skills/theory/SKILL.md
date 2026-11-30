@@ -18,6 +18,7 @@ When entering this mode, establish the theoretical scope:
    - *Neural* (hippocampus, MTL, PFC contributions)
    - *Computational* (pattern completion/separation, predictive coding)
 3. **Locate current evidence locally first:** verified literature-wiki source notes, then their reference-trimmed local MinerU evidence. Read current project authorities only when applying the account to a live study. Archived material is provenance, never current authority.
+4. **Deepen, don't enlarge** (optional, when the question is shallow rather than small; see `.agents/rules/ambition.md`): say what a field-leading theorist would do that the request does not ask for, which primary data or paradigm they would start from, which methods they would use, and what independent observation, rather than the model or the researcher, would show the account is right. Then scope the synthesis to that.
 
 ---
 
@@ -78,7 +79,7 @@ Theory may state why multiple indicators should reflect a construct. `methods` e
 ## 7. Cross-Vault Synthesis
 
 When synthesizing across multiple sources:
-1. Search verified LLM Wiki source and synthesis notes.
+1. Search your verified local literature-wiki source and synthesis notes.
 2. Open reference-trimmed local MinerU evidence when claim-level support must be checked.
 3. Use `zotero-manager` only to diagnose missing evidence or discover library items; use web search only when local and Zotero evidence are insufficient.
 4. Synthesize and cite without copying bulk evidence into the vault.

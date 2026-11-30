@@ -27,6 +27,7 @@ convention changes, change the kit and this file in the same pass, then recompil
 | `gaze` | `P.text-primary` (neutral ink) | solid | gaze with no construct attached, e.g. two people's paths told apart by direct labels |
 
 - Blue and vermillion are 1.34:1 apart in greyscale. `check_figure.py --pair "#0072B2,#D55E00"` warns on this pair by design, and the solid/dashed distinction carries it.
+- The kit ships a categorical palette only. For sequential or diverging data (heatmaps, fixation-density maps), follow the rules in [clarity-and-colour.md](clarity-and-colour.md) § Colour by data type. Add a named scale to `theme-colors.typ` and `figure-kit.R` the first time a figure needs one, in the same pass as this file; do not type ad hoc hexes into the figure.
 - Structure marks use neutral ink (`P.text-headline`): target = solid ring, anchor = dashed ring, surface boundary = dotted outline, empty location = dotted ring with a light fill, object in hand = solid ring.
 
 ## Marks

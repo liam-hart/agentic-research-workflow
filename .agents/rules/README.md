@@ -9,6 +9,7 @@ A rule is a short file that applies to a path or a kind of task. An agent that d
 | Any multi-step task | `.agents/rules/delegation.md` | Decide what to hand to a subagent and what to keep |
 | A choice about structure, tools, or taste | `.agents/rules/collaborative-decisions.md` | Bring the decision back to the owner |
 | Closing any session | `.agents/rules/handoff-signoff.md` | End every handoff with a verified sign-off |
+| Planning open-ended work, or briefing another agent | `.agents/rules/ambition.md` | Plan or brief for what an expert would do, without adding scope |
 
 ## Path rules
 
