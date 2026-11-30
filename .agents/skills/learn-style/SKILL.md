@@ -5,43 +5,54 @@ description: Learn the researcher's authorial voice from a direct revision or ap
 
 # Learn Style
 
-Turn the researcher's revisions and approved samples into durable style rules and exemplars. Run interactively. Propose durable changes; wait for the researcher's approval before writing any rule or exemplar.
+Turn the researcher's revisions and approved samples into durable, principle-driven style rules and exemplars. Run interactively. Propose durable changes; wait for the researcher's approval before writing any rule or exemplar.
 
 ## 1. Establish the comparison
 
-Choose the email or academic track. Obtain `[Original Agent Draft]` and `[Approved Version]`. If the researcher provides only an approved sample, compare it with the closest rule and exemplar rather than inventing an original.
+Choose the email or academic track. Obtain `[Original Agent Draft]` and `[Approved Version]`. If the researcher provides only an approved sample, compare it against the current rules and closest exemplar rather than inventing a synthetic original.
 
 ## 2. Analyze the delta
 
-Separate meaning from form. Identify structural cuts, pruned pleasantries, phrasing substitutions, technical specificity, delegation language, hedges, cadence, signatures, and audience modulation. Do not generalize typos, factual corrections, or one-off accommodations into voice rules.
+Separate meaning from form. Identify structural cuts, pruned pleasantries or hype, phrasing substitutions, epistemic calibration, delegation shifts, formatting changes, and audience modulation.
 
-## 3. Extract candidate rules
+**Hard filter:** Do not generalize typos, factual corrections, study-specific parameters, collaborator names, dates, or one-off logistical accommodations into voice rules.
 
-Generalize the delta into **one or two** actionable, non-redundant guidelines. Each must apply beyond the sample, preserve relevant audience/genre exceptions, and cite a short before/after fragment as evidence. If the current rule already covers the lesson, propose an exemplar-only addition or no change.
+## 3. Consolidate first, append last
+
+Current models generalize cleanly from sharp principles; append-only micro-rules degrade voice quality through clutter and overfitting. Before proposing any new rule text:
+
+1. **Check existing coverage:** Read your style rule for the track (for example `.agents/rules/writing-style-email.md`, a recipient-modulation reference, or `.agents/rules/writing-style-academic.md`). If an existing principle already covers the delta, propose **no rule edit** (exemplar-only if the pair is uniquely illustrative, or no change at all).
+2. **Tighten or merge before adding:** Prefer refining or merging an existing bullet over appending a new one. Keep each audience section to about four to six crisp principles; if adding a lesson would crowd a section, propose merging or pruning redundant bullets in the same pass.
+3. **Keep rules project-agnostic:** Never embed specific study names, dates, apparatus items, or multi-sentence verbatim quotes in rule prose. Cite at most a short illustrative phrase.
 
 ## 4. Ask for approval
 
-Present the observed delta, exact proposed rule text, proposed exemplar path, and any privacy or provenance concern. Ask the researcher to approve, revise, or reject. **Silence is not approval.**
+Present:
+- the observed delta (meaning vs. form separated),
+- the exact proposed rule edit (or an explicit recommendation of *exemplar-only* or *no change*),
+- the proposed exemplar path (if adding one), and
+- any privacy or provenance concern.
+
+Ask the researcher to approve, revise, or reject. **Silence is not approval.**
 
 ## 5. Apply the approved update
 
 After approval only:
 
-- edit your own style rule (for example `.agents/rules/writing-style-email.md` or `.agents/rules/writing-style-academic.md`);
-- save the pair under `resources/style-exemplars/emails/` or `academic/` using the next two-digit prefix;
-- record `type: style-exemplar`, track, approval date, and source/provenance;
-- include `## Original Agent Draft`, `## Approved Version`, and `## Learned Rule` when privacy permits;
-- otherwise store a minimal diff or structural summary and link the canonical source.
+- Edit your academic style rule for academic prose, your universal email style rule for email voice, or your recipient-modulation reference for audience-specific principles. Keep an always-loaded rule file under any size cap your harness enforces.
+- When saving a new exemplar, place it under `resources/style-exemplars/emails/` or `academic/` using the next unique two-digit prefix (verify no prefix collision first).
+- Use consistent exemplar front matter: `type: style-exemplar`, `track: email | academic`, a `recipient_mode` for the email track (for example student, peer collaborator, advisor, external faculty, organization leadership), `source`, and `approved: YYYY-MM-DD`.
+- Include `## Original Agent Draft`, `## Approved Version`, and `## Learned Rules` when privacy permits; otherwise store a minimal diff or structural summary and link the canonical source. Omit personal phone numbers, street addresses, and full institutional signature blocks from exemplars.
 
 Never alter the original sent or approved message merely to make it conform. Explain historical exceptions in the exemplar.
 
 ## 6. Verify and close out
 
-Re-read for redundancy, faithful meaning, privacy, and conflict with recipient modulation or evidence discipline. Validate this skill when it changes. Use targeted staging only; never push without explicit authorization. Append the required walkthrough to the active handoff.
+Re-read for redundancy, contradictions (especially around signatures, bolding, and channel norms), faithful meaning, and privacy. Validate this skill and any generated skill bridges when it changes. Use targeted staging only; never push without explicit authorization. Append the required walkthrough to the active handoff.
 
 ## Boundaries
 
 - Daily notes and literature notes remain read-only.
 - `status: sent` or `ready-to-send` does not itself authorize a new learning update.
-- Do not copy raw literature, full email threads, credentials, sensitive personal data, or protected instrument text into the bank.
+- Do not copy raw literature, full email threads, credentials, personal phone or address signatures, sensitive personal data, or protected instrument text into the bank.
 - Keep style learning separate from factual or policy correction.

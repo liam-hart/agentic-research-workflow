@@ -34,7 +34,7 @@ Lab-internal layouts (Lab Meeting and Lab Update decks, § 1):
 
 | Archetype | Use when | Kit call |
 |---|---|---|
-| **Agenda rail** | Section divider in a long lab talk; replaces the hypothesis-map recall | `agenda-rail(PARTS, current: n, tag: [..])` under a `==` headline naming the part; `tag` sets the footer |
+| **Agenda rail** | Section divider in a long talk with distinct parts. In a lab talk it replaces the hypothesis-map recall; in an external talk with a framework or hypothesis map, it comes first and the recall follows | `agenda-rail(PARTS, current: n, tag: [..])` under a `==` headline naming the part; a part may be `(name: [..], desc: [..])` to add a one-line description; `tag` sets the footer. Show it in full after the opening hook, then at every section break |
 | **Linked still** | A demo, GIF, video, or external site. The PDF cannot play motion, so the best single frame carries the handout and a click opens the real thing | `linked-still(image(..), "https://..", label: [..])`, or `local: "operations/attachments/<clip>.mp4"` for a project file (kit encodes the `file://` URL); `badge: true` adds a ▶ chip on the still. Video tiers: SKILL.md § 4b and [video-and-animation.md](video-and-animation.md) |
 | **Flipbook** | A short animation (scanpath steps, a rotation) that must survive any PDF viewer | `#slide(repeat: n, self => ..)` with one frame image per `self.subslide`; no helper needed |
 | **Open problem** | Putting an unsolved design problem to the room; the headline may ask the genuine question | `open-problem([constraint], ((idea, trade-off), ..))` with 2–4 ideas |

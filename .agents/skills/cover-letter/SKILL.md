@@ -55,7 +55,7 @@ Read the checklist that matches the mode from § 1 while drafting:
 
 ## 5. Masked-review journal overlay
 
-When drafting for a masked-review journal: remind the researcher that masked review requires keeping author-identifying info (names, affiliations, acknowledgments, identifiable IRB/OSF links) out of the blinded manuscript, using anonymized OSF links for review, and that data-transparency statements belong in the cover letter / manuscript per current journal instructions — verify against the live journal submission page rather than assuming.
+When drafting for a masked-review journal: remind the researcher that masked review requires keeping author-identifying info (names, affiliations, acknowledgments, identifiable IRB/repository links) out of the blinded manuscript, using anonymized review links (view-only or private-passcode links from the repository or registry you use, or an anonymized registration PDF), and that data-transparency statements belong in the cover letter / manuscript per current journal instructions — verify against the live journal submission page rather than assuming.
 
 ## 6. Output
 
