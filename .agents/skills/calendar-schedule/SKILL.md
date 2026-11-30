@@ -45,6 +45,8 @@ Extract, validate, conflict-check, and (when authorized) write events into macOS
 
    `--all-calendars` is conspicuous and never implicit. If it finds more than one UID match it fails closed unless `--confirm-multiple` is supplied after reviewing the targets. Batch runtime failures report created UIDs and calendar-scoped rollback outcomes; preserve that report in the handoff.
 
+6. For the confirmation email after an online meeting exists, use the `meeting-link` skill; it reads the event's notes read-only and never writes to Calendar.app.
+
 ## Boundaries
 
 - Calendar writes, deletes, and changes are live external operations. Never act without the authority stated above.

@@ -8,7 +8,7 @@ description: >-
 
 **Purpose:** turn a pile of incoming feedback into routed, prioritized, correctly-placed project tasks — without duplicating raw text, without guessing metadata, and without escalating to the roadmap for things that aren't gates.
 
-**Interactive only.** This routine asks the researcher for priority and due dates (see § 3). It cannot run unattended or as a cloud routine.
+**Interactive only.** This routine infers task metadata from anchors and asks the researcher where no anchor exists (see § 3). It cannot run unattended or as a cloud routine.
 
 **Not a drafting tool.** This skill reconciles feedback into task state. Drafting the *reply* — an R&R cover letter or a point-by-point response-to-reviewers — belongs to the `cover-letter` skill. Hand off there; do not duplicate it here.
 
@@ -39,7 +39,7 @@ Classify every item into exactly one **section bucket**:
 | Discussion | Interpretation, limitations, implications, tie-backs |
 | Formatting/Citations | Reference list, citation fields, style, front matter, journal formatting |
 
-And an **urgency** call, which is a proposal until the researcher confirms (§ 3):
+And an **urgency** call, anchored where evidence exists and otherwise a proposal until the researcher confirms (§ 3):
 
 | Urgency | Meaning |
 |---|---|
@@ -63,8 +63,11 @@ Also record a **disposition** per item — this is what keeps the routine idempo
 
 **Check which pattern the project actually uses.** Read [references/project-routing.md](references/project-routing.md), then verify the live file and headings before every write. The reference contains conditional examples, not authority.
 
+- **Build or analysis repository work.** An item whose resolution closes with a commit to a code repository (an experiment build, an analysis repository, a LaTeX manuscript repository) belongs on that repository's own issue board or state file, not in a vault checkbox. Record it in the run report for filing there.
+- **Study versus paper authority.** If your workspace keeps separate study and paper folders, route non-commit items that name a committed paper to that paper's task note, `needs-decision` items to its decision log, and study-scope items to the study's task note. Never write to a generated hypotheses note; edit its source instead. When a project has not yet moved to the current layout, fall back to its existing task and decision files.
+
 > [!danger] Verify the heading before inserting — do not trust the examples
-> Projects can share *filenames* without sharing *structure*. One project's `Tasks.md` may have a single project-scoped heading where another has three topic headings; assuming symmetry misroutes the task or fails the insert outright. Heading layouts also drift as projects evolve, and any routing table will go stale.
+> Projects can share *filenames* without sharing *structure*. Studies and papers may follow one naming standard (home, tasks, and decision-log notes) and still have different internal heading trees: one task note may have a single project-scoped heading where another has three topic headings. Assuming symmetry misroutes the task or fails the insert outright. Heading layouts also drift as projects evolve, and any routing table will go stale.
 >
 > Before writing any item: `grep -nE "^#+ " "<target file>"` and confirm the destination heading exists **as written**.
 >
@@ -100,21 +103,21 @@ When new feedback overrides an existing item, resolve it in place — do not del
 
 ---
 
-## 3. Metadata — ask, never guess
+## 3. Metadata — infer from anchors, ask when unanchored
 
 > [!warning] Binding constraint
-> Project policy: *interactive sessions ask the researcher for priority and due date before finalizing a new task; never guess.*
+> Your project's task-metadata rule owns this policy. The default: infer priority, due date, and size from anchored evidence, report each inferred value in the session summary with its anchor, and ask only when no anchor supports a value.
 
-This routine **proposes** priority and due dates; it does not set them. For each batch of open items:
+For each batch of open items:
 
-1. Present the classified items with a **proposed** priority and due date and the one-line reason for each.
-2. Wait for the researcher to confirm, adjust, or decline.
-3. Write only what they confirm.
-4. For anything they don't rule on, route it **without** priority/due metadata and tag it `#needs-triage`. An untriaged task is recoverable; a task with an invented deadline quietly corrupts the board's sort order.
+1. Set priority, due date, and size wherever an anchor supports them (a date in the feedback, a dated gate or deadline in the project authority).
+2. Ask the researcher only about items with no anchor or conflicting anchors.
+3. Route an item the researcher doesn't rule on **without** the unanchored metadata and tag it `#needs-triage`. Never invent a deadline to fill the gap; it quietly corrupts the board's sort order.
+4. List the inferred items in the session summary with the anchor each used.
 
-Batch the questions — one round of proposals for the whole set, not one prompt per item. Fold any § 2 destination questions into this same round, so the researcher answers metadata and unresolved routing together.
+Batch the questions: one round for the whole set, not one prompt per item. Fold any § 2 destination questions into this same round, so the researcher answers metadata and unresolved routing together.
 
-**The two gates differ in what silence means.** An item the researcher doesn't rule on for *metadata* still gets routed, bare and tagged `#needs-triage` — the destination is known, only its priority isn't. An item whose *destination* is unresolved is **not written at all**; it stays in the run report as unrouted. Never fall back to `#needs-triage` in some default file to force an unrouted item into the vault — that turns a question about where something belongs into a task nobody is looking for.
+**The two gates differ in what silence means.** An item with unanchored *metadata* and no ruling still gets routed, bare and tagged `#needs-triage` — the destination is known, only its priority isn't. An item whose *destination* is unresolved is **not written at all**; it stays in the run report as unrouted. Never fall back to `#needs-triage` in some default file to force an unrouted item into the vault — that turns a question about where something belongs into a task nobody is looking for.
 
 ---
 
