@@ -17,3 +17,4 @@ Decisions about this repository, newest last. Each has the choice and the reason
 | 11 | Names | Other people are rewritten to roles; the author appears as "the researcher" in skills | No real name is published |
 | 12 | Skill format | Agent Skills (<https://github.com/agentskills/agentskills>) | An open format that several clients load |
 | 13 | Licence | CC BY 4.0 for prose, MIT for code, templates, and skills | Standard and permissive |
+| 14 | Skills (amends #10) | Most skills ship as de-identified copies; a few stay private | A skill tied to one institution's accounts, to a private service, or to a personal design preference teaches a stranger little and cannot be de-identified without losing its point. Retired skills are deleted and the skills README names their replacements |

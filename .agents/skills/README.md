@@ -9,3 +9,14 @@ These are de-identified copies of the skills used in the research setup this kit
 - A few reference files were left out because they are other people's published work. The skill still names them, so you can add your own copies.
 
 New skills start from `operations/templates/Skill Template.md`. The full list is generated in `docs/reference/skills.md`; after adding or renaming a skill, run `python3 tools/list_skills.py`.
+
+## Retired skills
+
+These skills were removed when the source setup merged or dropped them. Use the replacement:
+
+| Retired | Use instead |
+|---|---|
+| `audit-research`, `audit-vaults`, `audit-wiki` | `audit`, which reads a project's own audit profile |
+| `walkthrough` | `session-closeout`, which now writes the walkthrough section itself |
+| `vault-onedrive` | `vault-export` |
+| `read-only-task-tracker` | None; it was retired without a replacement |
