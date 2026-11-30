@@ -1,0 +1,9 @@
+# Anthropic / Claude
+
+Official starting point: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices). Its model-specific table links the relevant guides; read the exact model's guide before transferring advice between versions. The [overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) explains when prompt changes are appropriate.
+
+Source-read 2026-11: define success and an empirical check first. Give clear instructions, relevant context, representative examples when useful, and an explicit output shape. Order steps when sequence matters. Treat model-specific recommendations as scoped to the named model and evaluate transfer to another model. The [models overview](https://platform.claude.com/docs/en/models/overview) lists the current general-availability models (at the read date `Claude Fable 5.2`, `Claude Opus 5.5` as the recommended starting default, `Claude Sonnet 5.5`, and `Claude Haiku 5.5`) plus any limited-availability ones. Claude Code's [model-config](https://code.claude.com/docs/en/model-config) and [sub-agents](https://code.claude.com/docs/en/sub-agents) pages document fallback model chains, resumed-session model retention, nested-subagent model resolution, and allowlist interactions with subagent spawns.
+
+Local policy: these general principles are a reasonable fallback across providers. That does not transfer Claude effort values, API parameters, or tool behavior to another model. Keep your dated model observations and operating decisions in your own notes, and consult the current model guide before reusing them. Claude Code configuration belongs to the Claude Code docs, not the Messages API documentation.
+
+Freshness and review procedure: [source maintenance](source-maintenance.md).
