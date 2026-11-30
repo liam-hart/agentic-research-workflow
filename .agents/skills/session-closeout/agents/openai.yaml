@@ -1,4 +1,4 @@
 interface:
   display_name: "Session Closeout"
-  short_description: "Reconcile research work and validation"
-  default_prompt: "Close out this completed implementation using the live authorities and one handoff."
+  short_description: "Reconcile completed work, validation, and one handoff"
+  default_prompt: "Close out this completed session using the live authorities and one handoff."
