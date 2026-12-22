@@ -1,6 +1,6 @@
 ---
 name: collaborate
-description: Keep the researcher in the loop on key decisions — architecture, data models, tool or library choice, hard-to-reverse actions, precedent-setting conventions, and matters of taste — with a teaching decision card, clickable choices, or a generated HTML decision page. Use when work reaches such a decision, when the researcher invokes /collaborate to be walked through a session, or when they ask to work through a set of open decisions in order. Do not use for choices with one clear standard answer, or in unattended runs.
+description: "Keep the researcher in the loop on key decisions (architecture, data models, tool or library choice, hard-to-reverse actions, precedent-setting conventions, matters of taste) with a teaching decision card, clickable choices, or an HTML decision page. Use when work reaches such a decision, when the researcher invokes /collaborate to be walked through a session, or when they ask to work through open decisions in order. Do not use for choices with one clear standard answer, or in unattended runs."
 ---
 
 # Collaborate

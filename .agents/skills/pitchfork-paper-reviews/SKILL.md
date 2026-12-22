@@ -1,6 +1,6 @@
 ---
 name: pitchfork-paper-reviews
-description: Review an empirical paper, preprint, draft abstract, methods section, protocol, or data-quality report as either a pretentious 2000s Pitchfork album review with a 0.0–10.0 score (Mode 1) or a Gordon Ramsay Kitchen Nightmares hygiene inspection of the raw data, blinks, sampling rates, and preprocessing (Mode 2), each ending in plain-language liner notes of real strengths and problems. Use when the researcher asks for a Pitchfork review, a Ramsay roast, a satirical journal-club recap, or a comic pre-submission read of a paper or draft. Do not use for a sober claim-level revision (use academic-writing) or a formal peer review.
+description: "Review a paper, preprint, draft, methods section, protocol, or data-quality report as a satirical 2000s Pitchfork album review with a 0.0–10.0 score, or as a Gordon Ramsay Kitchen Nightmares inspection of the data and preprocessing, each ending in plain notes on real strengths and problems. Use when asked for a Pitchfork review, a Ramsay roast, a satirical journal-club recap, or a comic pre-submission read. Do not use for sober claim-level revision (academic-writing) or formal peer review."
 ---
 
 # Pitchfork Paper Reviews

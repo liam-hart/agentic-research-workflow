@@ -1,6 +1,6 @@
 ---
 name: rpg-quest-giver
-description: Turn lab backlog tasks, GitHub issues, and RA assignments into RPG bounty-board quest cards with a rank, target class, lore briefing, binary main objectives, non-goals, a verification step, bonus objectives, and loot. Use when the researcher asks to turn a task into a quest, make a quest board for a sprint, or dress up an RA or undergrad assignment for Slack, Discord, or a kickoff. Do not use to create, prioritize, or route the underlying task (use triage), or to write a plain GitHub issue (use the repository's issue form).
+description: "Turn lab backlog tasks, GitHub issues and RA assignments into RPG quest cards with a rank, target class, lore briefing, binary main objectives, non-goals, a verification step, bonus objectives and loot. Use when asked to turn a task into a quest, make a quest board for a sprint, or dress up an RA or undergrad assignment for Slack, Discord or a kickoff. Do not use to create, prioritize or route the underlying task (triage) or to write a plain GitHub issue (the repository's issue form)."
 ---
 
 # RPG Quest Giver

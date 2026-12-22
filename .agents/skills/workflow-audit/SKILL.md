@@ -1,6 +1,6 @@
 ---
 name: workflow-audit
-description: Audit and revise how the researcher runs agents across sessions (the standing roles, how they coordinate, and which harness features could change that), then put each proposed change to them as a decision and write the accepted ones where they belong. Use when the researcher asks whether their agent workflow is right, or whether a new harness feature should replace part of it. Do not use to audit a repo against its own rules (audit), find code improvements (improve), explain one past choice (explain-why), or regenerate published workflow pages (workflow-overview).
+description: "Audit how the researcher runs agents across sessions (the standing roles, how they coordinate, and which harness features could change that) and put each proposed change to them as a decision. Use when asked whether the agent workflow is right, or whether a new harness feature should replace part of it. Do not use to audit a repo against its own rules (audit), find code improvements (improve), explain one past choice (explain-why), or regenerate published workflow pages (workflow-overview)."
 ---
 
 # Workflow Audit
