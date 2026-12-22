@@ -1,6 +1,6 @@
 ---
 name: companion-chat
-description: Act as the read-only companion that evaluates another agent's completed transcript or diff and dispatches the follow-up worker prompt. Use when a Claude Code, Codex, or Antigravity CLI transcript, diff, log, or commit is pasted in for interpretation and a Keep/Revert/Amend disposition, or when a tracked task must be verified against live state and turned into the next bounded worker prompt. Do not use to review your own in-progress work (use code-review), to rank the day's work (use plan-my-day), or to implement a change.
+description: "Read-only companion that evaluates another agent's completed transcript or diff and dispatches the follow-up worker prompt. Use when a Claude Code, Codex, or Antigravity CLI transcript, diff, log, or commit is pasted in for a Keep/Revert/Amend disposition, or when a tracked task must be verified against live state and turned into the next bounded worker prompt. Do not use to review your own in-progress work (code-review), to rank the day's work (plan-my-day), or to implement a change."
 ---
 
 # Companion Chat

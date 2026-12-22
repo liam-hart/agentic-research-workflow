@@ -1,6 +1,6 @@
 ---
 name: process-daily-notes
-description: "Process daily notes from the past N days, distill exploratory rambles into atomic items, route unchecked tasks and project/area/concept updates, archive completed checkboxes, reconcile indirect completions, and insert a ### Processed report into today's note before the final voice-notes heading. Use when routing daily notes interactively or in scheduled runs. Do not use to sort the needs-triage board (use triage), rank today's tasks (use plan-my-day), triage voice memos (use voice-note-triage), or sync meeting recordings (use meeting-outcome-sync)."
+description: "Route recent daily notes: distill rambles into atomic items, move unchecked tasks and project, area and concept updates to their homes, archive completed checkboxes, reconcile indirect completions, and insert a ### Processed report in today's note. Use when routing daily notes interactively or in scheduled runs. Do not use to sort the needs-triage board (triage), rank today's tasks (plan-my-day), triage voice memos (voice-note-triage), or sync meeting recordings (meeting-outcome-sync)."
 ---
 
 # Process Daily Notes

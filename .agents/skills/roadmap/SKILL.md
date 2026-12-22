@@ -1,6 +1,6 @@
 ---
 name: roadmap
-description: Map every decision a project, study, or complicated feature needs before building, as a hierarchy of decision points from aims down to build detail, then resolve them top-down with the researcher and write a project brief for implementing agents. Use when the user asks to roadmap, scope, or plan out a project, study, or feature from the top down, or to continue an existing decision map. Do not use to scaffold a repository (init-project), to draft prose (hierarchical-draft), or for one isolated decision (collaborate).
+description: "Map every decision a project, study, or feature needs before building, as a hierarchy of decision points from aims down to build detail, resolve them top-down with the researcher, and write a project brief for implementing agents. Use when the user asks to roadmap, scope, or plan out a project, study, or feature from the top down, or to continue a decision map. Do not use to scaffold a repository (init-project), to draft prose (hierarchical-draft), or for one isolated decision (collaborate)."
 ---
 
 # Roadmap

@@ -1,6 +1,6 @@
 ---
 name: meeting-outcome-sync
-description: "Turn finished meeting recordings, transcribed to Markdown by a local transcriber, into meeting-outcome notes (merging into a matching pending prep note or creating a standalone note), selectively route key takeaways and tasks, and link the note under the Meetings section of the meeting day's daily note. Use when syncing finished meeting transcripts. Do not use to create pre-meeting prep notes (use meeting-prep), triage voice memos (use voice-note-triage), or route daily-note prose (use process-daily-notes)."
+description: "Turn finished meeting recordings, transcribed to Markdown by a local transcriber, into meeting-outcome notes (merged into a matching pending prep note, or standalone), route key takeaways and tasks, and link the note under the Meetings section of that day's daily note. Use when syncing finished meeting transcripts. Do not use to create pre-meeting prep notes (meeting-prep), triage voice memos (voice-note-triage), or route daily-note prose (process-daily-notes)."
 ---
 
 # Meeting Outcome Sync

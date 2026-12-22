@@ -1,6 +1,6 @@
 ---
 name: scientific-figures
-description: Design, build, revise, or audit evidence-bound scientific figures and legends for behavioral and cognitive-neuroscience manuscripts, grants, and talks, including illustrative scanpath overlays on VR frames built with the shared figure kit. Use when a task concerns a quantitative or predicted plot, a multi-panel figure, a paradigm or scanpath illustration, figure source-data mapping, or rendered figure QA; use presentations for slide layout and an image-generation tool only for explicitly requested conceptual bitmap art.
+description: "Design, build, revise, or audit evidence-bound scientific figures and legends for manuscripts, grants, and talks, including illustrative scanpath overlays on VR frames, built with the shared figure kit. Use when a task concerns a quantitative or predicted plot, a multi-panel figure, a paradigm or scanpath illustration, figure source-data mapping, or rendered figure QA. Use presentations for slide layout and an image-generation tool only for explicitly requested conceptual bitmap art."
 ---
 
 # Scientific Figures

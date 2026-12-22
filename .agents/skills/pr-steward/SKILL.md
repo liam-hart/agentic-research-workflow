@@ -1,6 +1,6 @@
 ---
 name: pr-steward
-description: Act as the merge steward for a repository where parallel agents keep opening pull requests, reviewing each with a fresh independent reviewer, running the repo's local gates, merging what passes one at a time, holding only what the owner reserves, and re-sweeping as new pull requests arrive. Use when the owner asks to review and merge open pull requests, clear or watch the PR queue, or merge PRs as they come in, especially while CI cannot run. Do not use to review a single diff without merging (use code-review), or for an autonomous run merging its own pull request.
+description: "Act as merge steward where parallel agents keep opening pull requests: review each with a fresh reviewer, run local gates, merge what passes one at a time, hold what the owner reserves, and re-sweep. Use when the owner asks to review and merge open pull requests, clear or watch the PR queue, or merge PRs as they come in, especially while CI cannot run. Do not use to review one diff without merging (code-review) or for an autonomous run merging its own pull request."
 ---
 
 # PR Steward

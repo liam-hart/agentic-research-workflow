@@ -1,6 +1,6 @@
 ---
 name: reviewer-2-boss-fight
-description: Run a turn-based boss fight against "Reviewer 2, The Unappeasable Archmage of Small Effect Sizes" that stress-tests a manuscript section, abstract, specific aims, hypothesis, or talk argument, and ends each turn with a genuine methodological diagnostic. Use when the researcher asks to fight Reviewer 2, simulate hostile peer review, battle-test aims or an abstract, or harden a talk for Q&A. Do not use to draft a real response to reviewers (use cover-letter) or for a sober claim-level revision (use academic-writing).
+description: "Run a turn-based boss fight against Reviewer 2 that stress-tests a manuscript section, abstract, specific aims, hypothesis, or talk argument, and ends each turn with a genuine methodological diagnostic. Use when the researcher asks to fight Reviewer 2, simulate hostile peer review, battle-test aims or an abstract, or harden a talk for Q&A. Do not use to draft a real response to reviewers (cover-letter) or for a sober claim-level revision (academic-writing)."
 ---
 
 # Reviewer 2 Boss Fight
